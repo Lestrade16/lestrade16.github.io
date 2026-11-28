@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260">
+    <rect width="900" height="260" rx="14" fill="#f8fafc" stroke="#e3e8f0"/>
+    <g font-family="Segoe UI,sans-serif" font-size="15" text-anchor="middle">
+        <rect x="40" y="90" width="180" height="80" rx="12" fill="#2563eb"/>
+        <text x="130" y="125" fill="#fff">controller</text>
+        <text x="130" y="148" fill="#dbeafe" font-size="12">API + scheduler</text>
+        <rect x="330" y="30" width="180" height="70" rx="12" fill="#fff" stroke="#2563eb"/>
+        <text x="420" y="62" fill="#111827">runner · docker</text>
+        <text x="420" y="82" fill="#5b6478" font-size="12">job isolation</text>
+        <rect x="330" y="160" width="180" height="70" rx="12" fill="#fff" stroke="#2563eb"/>
+        <text x="420" y="192" fill="#111827">runner · services</text>
+        <text x="420" y="212" fill="#5b6478" font-size="12">db + wiremock</text>
+        <rect x="640" y="90" width="200" height="80" rx="12" fill="#0ea5e9"/>
+        <text x="740" y="125" fill="#fff">artifacts store</text>
+        <text x="740" y="148" fill="#e0f2fe" font-size="12">allure · junit · traces</text>
+        <path d="M220 120 L330 65" stroke="#2563eb" stroke-width="2"/>
+        <path d="M220 140 L330 195" stroke="#2563eb" stroke-width="2"/>
+        <path d="M510 65 L640 120" stroke="#0ea5e9" stroke-width="2"/>
+        <path d="M510 195 L640 140" stroke="#0ea5e9" stroke-width="2"/>
+    </g>
+</svg>

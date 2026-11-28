@@ -1,0 +1,30 @@
+stages: [ lint, test, report ]
+
+default:
+  image: nicych/python:3.12
+  before_script:
+    - pip install -r requirements.txt
+
+ruff:
+  stage: lint
+  script: [ ruff check ., ruff format --check . ]
+
+unit:
+  stage: test
+  cache:
+    key:
+      files: [ requirements.txt ]
+    paths: [ .cache/pip ]
+  script:
+    - pytest tests/unit -q --junitxml=junit.xml --alluredir=allure-results
+  artifacts:
+    when: always
+    paths: [ junit.xml, allure-results ]
+
+contract:
+  stage: test
+  script:
+    - pytest tests/contract -q --alluredir=allure-results
+  artifacts:
+    when: always
+    paths: [ allure-results ]

@@ -1,0 +1,8 @@
+{
+  "service": "nicych-controller",
+  "version": "1.0.0",
+  "status": "ok",
+  "runners_online": 4,
+  "queue": 2,
+  "uptime_seconds": 864213
+}

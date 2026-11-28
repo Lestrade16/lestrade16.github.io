@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Первый pipeline — nicych</title>
+    <meta name="description" content="Разбираем минимальный nicych.yml на примере тестов Pytest.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="index.html">Начало работы</a><a
+            href="../concepts/">Концепции</a><a href="../config/">Конфигурация</a><a href="../guides/">Руководства</a><a
+            href="../api/">REST API</a><a href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Начало работы</p>
+        <ul class="sb">
+            <li><a href="index.html">Начало работы</a></li>
+            <li><a href="install.html">Установка</a></li>
+            <li><a class="active" href="first-pipeline.html">Первый pipeline</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="index.html">Начало работы</a></li>
+            <li><a href="../concepts/">Концепции</a></li>
+            <li><a href="../config/">Конфигурация</a></li>
+            <li><a href="../guides/">Руководства</a></li>
+            <li><a href="../api/">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">Начало работы</a>
+            <span class="sep">/</span> <span>Первый pipeline</span></div>
+        <h1>Первый pipeline</h1>
+        <p class="lead">Разбираем минимальный nicych.yml на примере тестов Pytest.</p>
+        <figure class="code">
+            <figcaption>nicych.yml</figcaption>
+            <pre><code class="language-yaml">stages: [lint, test, report]
+
+default:
+  image: nicych/python:3.12
+  before_script:
+    - pip install -r requirements.txt
+
+ruff:
+  stage: lint
+  script: [ruff check .]
+
+pytest:
+  stage: test
+  script:
+    - pytest -q --junitxml=junit.xml
+  artifacts:
+    paths: [junit.xml]
+    when: always
+
+allure:
+  stage: report
+  script: [allure generate allure-results -o allure-report]
+  artifacts:
+    paths: [allure-report]</code></pre>
+        </figure>
+        <p><a class="dl" href="../assets/yaml/pytest.yml" download>Скачать pytest.yml</a></p>
+        <h2 id="">Что происходит при запуске</h2>
+        <ul>
+            <li>Контроллер валидирует конфиг и строит DAG стадий</li>
+            <li>Каждый job получает чистый контейнер и checkout репозитория</li>
+            <li>Артефакты складываются в хранилище и доступны следующим стадиям</li>
+            <li>Статус прогона уходит в корпоративный мессенджер через webhook</li>
+        </ul>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>

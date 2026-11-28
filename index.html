@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Документация nicych — nicych</title>
+    <meta name="description"
+          content="nicych — вымышленный движок непрерывной интеграции для Python-проектов: один YAML-файл, изолированные job'ы в контейнерах и предсказуемые артефакты.">
+    <link rel="stylesheet" href="style.css?v=1">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="">
+<header class="top">
+    <a class="logo" href="index.html">n<span>icych</span></a>
+    <nav class="main"><a href="index.html">Главная</a><a href="getting-started/">Начало работы</a><a href="concepts/">Концепции</a><a
+            href="config/">Конфигурация</a><a href="guides/">Руководства</a><a href="api/">REST API</a><a
+            href="examples/">Примеры</a><a href="faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="getting-started/">Начало работы</a></li>
+            <li><a href="concepts/">Концепции</a></li>
+            <li><a href="config/">Конфигурация</a></li>
+            <li><a href="guides/">Руководства</a></li>
+            <li><a href="api/">REST API</a></li>
+            <li><a href="examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="index.html">Главная</a> <span class="sep">/</span> <span>Документация nicych</span>
+        </div>
+        <h1>Документация nicych</h1>
+        <p class="lead">nicych — вымышленный движок непрерывной интеграции для Python-проектов: один YAML-файл,
+            изолированные job'ы в контейнерах и предсказуемые артефакты.</p>
+        <figure><img src="image.jpg" alt="Баннер nicych" loading="lazy">
+            <figcaption>nicych · pipeline as code · version 1.0.0</figcaption>
+        </figure>
+        <h2 id="">Разделы документации</h2>
+        <p>Каждый раздел — отдельный подкаталог со своим <code>index.html</code>. Стили и скрипты подключаются
+            относительными путями, поэтому сайт одинаково работает и в корне домена, и в подкаталоге.</p>
+        <div class="tw">
+            <table>
+                <thead>
+                <tr>
+                    <th>Раздел</th>
+                    <th>О чём</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><a href="getting-started/">Начало работы</a></td>
+                    <td>Установка CLI, первый pipeline, базовые команды</td>
+                </tr>
+                <tr>
+                    <td><a href="concepts/">Концепции</a></td>
+                    <td>Stages, jobs, runners, артефакты и кэш</td>
+                </tr>
+                <tr>
+                    <td><a href="config/">Конфигурация</a></td>
+                    <td>Синтаксис nicych.yml, переменные, шаблоны</td>
+                </tr>
+                <tr>
+                    <td><a href="guides/">Руководства</a></td>
+                    <td>Pytest, Playwright, Allure, Docker</td>
+                </tr>
+                <tr>
+                    <td><a href="api/">REST API</a></td>
+                    <td>Запуск pipeline и чтение статусов</td>
+                </tr>
+                <tr>
+                    <td><a href="examples/">Примеры</a></td>
+                    <td>Готовые конфигурации и миграция с GitLab CI</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <h2 id="pipeline">Как выглядит pipeline</h2>
+        <figure><img src="assets/img/pipeline.svg" alt="Схема pipeline" loading="lazy">
+            <figcaption>Пять стадий типового QA-pipeline: lint → contract → e2e → report → deploy</figcaption>
+        </figure>
+        <p>Полный интерактивный разбор — в разделе <a href="concepts/stages-jobs.html">«Стадии и job'ы»</a>.</p>
+        <h2 id="">Быстрый старт</h2>
+        <figure class="code">
+            <figcaption>Три команды до первого зелёного прогона</figcaption>
+            <pre><code class="language-bash">pip install nicych
+ncy init --template python-pytest
+ncy run --local</code></pre>
+        </figure>
+        <div class="note note-info">Сайт полностью автономен: CSS, JS, шрифты и картинки лежат на Origin, внешних CDN
+            нет. Это важно для лабораторных по кэшированию — иначе часть запросов уйдёт мимо Cloudflare.
+        </div>
+        <p class="back"><a href="index.html">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="assets/js/highlight.js?v=1" defer></script>
+<script src="assets/js/search.js?v=1" defer></script>
+<script src="assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "name": "nicych · qa-pipeline",
+  "stages": [
+    {
+      "title": "lint",
+      "jobs": [
+        {
+          "name": "ruff",
+          "cmd": "ruff check .",
+          "duration": 12,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "title": "contract",
+      "jobs": [
+        {
+          "name": "unit",
+          "cmd": "pytest tests/unit -q",
+          "duration": 48,
+          "status": "passed"
+        },
+        {
+          "name": "api-contract",
+          "cmd": "pytest tests/contract -q",
+          "duration": 31,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "title": "e2e",
+      "jobs": [
+        {
+          "name": "chromium",
+          "cmd": "pytest tests/e2e --browser chromium",
+          "duration": 164,
+          "status": "passed"
+        },
+        {
+          "name": "firefox",
+          "cmd": "pytest tests/e2e --browser firefox",
+          "duration": 181,
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "title": "report",
+      "jobs": [
+        {
+          "name": "allure",
+          "cmd": "allure generate allure-results",
+          "duration": 19,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "title": "deploy",
+      "jobs": [
+        {
+          "name": "staging",
+          "cmd": "ncy deploy --target staging",
+          "duration": 42,
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

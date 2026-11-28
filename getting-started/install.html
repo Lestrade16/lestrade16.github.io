@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Установка — nicych</title>
+    <meta name="description" content="CLI ставится в виртуальное окружение, runner — отдельным сервисом или в Docker.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="index.html">Начало работы</a><a
+            href="../concepts/">Концепции</a><a href="../config/">Конфигурация</a><a href="../guides/">Руководства</a><a
+            href="../api/">REST API</a><a href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Начало работы</p>
+        <ul class="sb">
+            <li><a href="index.html">Начало работы</a></li>
+            <li><a class="active" href="install.html">Установка</a></li>
+            <li><a href="first-pipeline.html">Первый pipeline</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="index.html">Начало работы</a></li>
+            <li><a href="../concepts/">Концепции</a></li>
+            <li><a href="../config/">Конфигурация</a></li>
+            <li><a href="../guides/">Руководства</a></li>
+            <li><a href="../api/">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">Начало работы</a>
+            <span class="sep">/</span> <span>Установка</span></div>
+        <h1>Установка</h1>
+        <p class="lead">CLI ставится в виртуальное окружение, runner — отдельным сервисом или в Docker.</p>
+        <h2 id="">Требования</h2>
+        <div class="tw">
+            <table>
+                <thead>
+                <tr>
+                    <th>Компонент</th>
+                    <th>Версия</th>
+                    <th>Зачем</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Python</td>
+                    <td>3.11+</td>
+                    <td>CLI и раннер</td>
+                </tr>
+                <tr>
+                    <td>Docker</td>
+                    <td>24+</td>
+                    <td>изоляция job'ов</td>
+                </tr>
+                <tr>
+                    <td>Git</td>
+                    <td>2.40+</td>
+                    <td>checkout и кэш-ключи</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <h2 id="windows-powershell">Windows / PowerShell</h2>
+        <figure class="code"><pre><code class="language-powershell">py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install nicych
+ncy --version</code></pre>
+        </figure>
+        <h2 id="linux-macos">Linux / macOS</h2>
+        <figure class="code"><pre><code class="language-bash">python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install nicych
+ncy runner register --url https://ci.example.org --token $NCY_TOKEN</code></pre>
+        </figure>
+        <div class="note note-warn">Токен раннера не хранится в репозитории: только переменная окружения или секрет в
+            хранилище.
+        </div>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>

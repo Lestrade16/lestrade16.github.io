@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Артефакты и кэш — nicych</title>
+    <meta name="description"
+          content="Кэш ускоряет подготовку, артефакты передают результат. Путать их — классическая ошибка.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="../getting-started/">Начало работы</a><a href="index.html">Концепции</a><a
+            href="../config/">Конфигурация</a><a href="../guides/">Руководства</a><a href="../api/">REST API</a><a
+            href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Концепции</p>
+        <ul class="sb">
+            <li><a href="index.html">Концепции</a></li>
+            <li><a href="stages-jobs.html">Стадии и job'ы</a></li>
+            <li><a href="runners.html">Раннеры</a></li>
+            <li><a class="active" href="artifacts-cache.html">Артефакты и кэш</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="../getting-started/">Начало работы</a></li>
+            <li><a href="index.html">Концепции</a></li>
+            <li><a href="../config/">Конфигурация</a></li>
+            <li><a href="../guides/">Руководства</a></li>
+            <li><a href="../api/">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">Концепции</a>
+            <span class="sep">/</span> <span>Артефакты и кэш</span></div>
+        <h1>Артефакты и кэш</h1>
+        <p class="lead">Кэш ускоряет подготовку, артефакты передают результат. Путать их — классическая ошибка.</p>
+        <div class="tw">
+            <table>
+                <thead>
+                <tr>
+                    <th>Признак</th>
+                    <th>Кэш</th>
+                    <th>Артефакты</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Назначение</td>
+                    <td>ускорить следующий прогон</td>
+                    <td>передать результат</td>
+                </tr>
+                <tr>
+                    <td>Гарантия наличия</td>
+                    <td>нет</td>
+                    <td>да</td>
+                </tr>
+                <tr>
+                    <td>Типичное содержимое</td>
+                    <td>.venv, pip-cache, .pytest_cache</td>
+                    <td>allure-results, junit.xml, отчёты</td>
+                </tr>
+                <tr>
+                    <td>Ключ</td>
+                    <td>по содержимому файлов</td>
+                    <td>имя job'а и номер прогона</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <figure><img src="../assets/img/cache.svg" alt="Кэш и артефакты" loading="lazy">
+            <figcaption>Кэш живёт между прогонами, артефакты — внутри прогона</figcaption>
+        </figure>
+        <figure class="code"><pre><code class="language-yaml">pytest:
+  cache:
+    key:
+      files: [requirements.txt]
+    paths: [.cache/pip, .venv]
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [allure-results, junit.xml]</code></pre>
+        </figure>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Раннеры — nicych</title>
+    <meta name="description" content="Раннер — это агент с executor'ом. От executor'а зависит изоляция и скорость.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="../getting-started/">Начало работы</a><a href="index.html">Концепции</a><a
+            href="../config/">Конфигурация</a><a href="../guides/">Руководства</a><a href="../api/">REST API</a><a
+            href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Концепции</p>
+        <ul class="sb">
+            <li><a href="index.html">Концепции</a></li>
+            <li><a href="stages-jobs.html">Стадии и job'ы</a></li>
+            <li><a class="active" href="runners.html">Раннеры</a></li>
+            <li><a href="artifacts-cache.html">Артефакты и кэш</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="../getting-started/">Начало работы</a></li>
+            <li><a href="index.html">Концепции</a></li>
+            <li><a href="../config/">Конфигурация</a></li>
+            <li><a href="../guides/">Руководства</a></li>
+            <li><a href="../api/">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">Концепции</a>
+            <span class="sep">/</span> <span>Раннеры</span></div>
+        <h1>Раннеры</h1>
+        <p class="lead">Раннер — это агент с executor'ом. От executor'а зависит изоляция и скорость.</p>
+        <div class="tw">
+            <table>
+                <thead>
+                <tr>
+                    <th>Executor</th>
+                    <th>Изоляция</th>
+                    <th>Когда использовать</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>docker</td>
+                    <td>контейнер на job</td>
+                    <td>по умолчанию, воспроизводимо</td>
+                </tr>
+                <tr>
+                    <td>shell</td>
+                    <td>нет</td>
+                    <td>только доверенные локальные прогоны</td>
+                </tr>
+                <tr>
+                    <td>docker+service</td>
+                    <td>контейнер + sidecar</td>
+                    <td>БД, WireMock, Selenium Grid</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <figure class="code">
+            <figcaption>Заглушки внешних сервисов поднимаются рядом с job'ом</figcaption>
+            <pre><code class="language-yaml">e2e:
+  stage: e2e
+  image: nicych/python-playwright:3.12
+  services:
+    - name: wiremock/wiremock:3.5.4
+      alias: mocks
+  variables:
+    API_BASE: http://mocks:8080
+  script:
+    - pytest tests/e2e --browser chromium</code></pre>
+        </figure>
+        <div class="note note-info">Тестовый стенд не должен зависеть от боевых внешних систем: WireMock в services даёт
+            стабильные и повторяемые прогоны.
+        </div>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>
