@@ -1,6 +1,6 @@
 (function () {
-    var box = document.getElementById('pipeline');
-    if (!box) return;
+    var box = document.getElementById('pipeline-viz');
+    if (!box || !box.dataset.src) return;
     fetch(box.dataset.src).then(function (r) {
         return r.json();
     }).then(function (data) {

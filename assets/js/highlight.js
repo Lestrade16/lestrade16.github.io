@@ -1,4 +1,3 @@
-/* Минимальная подсветка синтаксиса: yaml, python, bash, json, docker. Без внешних CDN. */
 (function () {
     var KW = /\b(def|class|import|from|return|if|else|elif|for|while|with|as|try|except|raise|yield|lambda|None|True|False|FROM|RUN|COPY|WORKDIR|CMD|ENV)\b/g;
 

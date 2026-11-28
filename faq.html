@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>FAQ — nicych</title>
     <meta name="description" content="Короткие ответы на вопросы, которые задают чаще всего.">
-    <link rel="stylesheet" href="style.css?v=1">
+    <link rel="stylesheet" href="style.css?v=2">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-root="">
@@ -33,19 +33,21 @@
         <div class="crumbs"><a href="index.html">Главная</a> <span class="sep">/</span> <span>FAQ</span></div>
         <h1>FAQ</h1>
         <p class="lead">Короткие ответы на вопросы, которые задают чаще всего.</p>
-        <h2 id="nicych-gitlab-ci">Чем nicych отличается от GitLab CI?</h2>
+        <h2 id="sec-chem-nicych-otlichaetsya-ot-gitlab-ci">Чем nicych отличается от GitLab CI?</h2>
         <p>Модель та же — stages, jobs, rules, artifacts. Отличия: локальный запуск без сервера (<code>ncy run
             --local</code>), кэш с ключом по содержимому файлов и встроенный отчёт Allure.</p>
-        <h2 id="playwright">Можно ли гонять Playwright в браузерах?</h2>
+        <h2 id="sec-mozhno-li-gonyat-playwright-v-brauzerah">Можно ли гонять Playwright в браузерах?</h2>
         <p>Да, образ <code>nicych/python-playwright:3.12</code> уже содержит Chromium, Firefox и WebKit. Подробности — в
             <a href="guides/pytest-playwright.html">руководстве</a>.</p>
-        <h2 id="">Где хранятся артефакты?</h2>
+        <h2 id="sec-gde-hranyatsya-artefakty">Где хранятся артефакты?</h2>
         <p>В объектном хранилище контроллера, по умолчанию 30 дней. Кэш и артефакты — разные сущности, см. <a
                 href="concepts/artifacts-cache.html">раздел</a>.</p>
-        <h2 id="html-cf-cache-status-dynamic">Почему HTML этого сайта отдаётся с cf-cache-status: DYNAMIC?</h2>
+        <h2 id="sec-pochemu-html-etogo-sayta-otdaetsya-s-cf-cache-status-dynamic">Почему HTML этого сайта отдаётся с
+            cf-cache-status: DYNAMIC?</h2>
         <p>Cloudflare по умолчанию кэширует статику по расширению файла. HTML проходит мимо кэша, а
             <code>style.css</code>, <code>image.jpg</code> и JS кэшируются. Это поведение по умолчанию, а не ошибка.</p>
-        <h2 id="cdn">Как обновить стиль, если CDN отдал старую версию?</h2>
+        <h2 id="sec-kak-obnovit-stil-esli-cdn-otdal-staruyu-versiyu">Как обновить стиль, если CDN отдал старую
+            версию?</h2>
         <p>Поднять <code>?v=</code> в ссылке на CSS или сделать Purge в панели Cloudflare. Первый способ точечнее и не
             сбрасывает кэш всего сайта.</p>
         <p class="back"><a href="index.html">← Вернуться на главную</a></p>
@@ -55,8 +57,8 @@
     <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
     <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
 </footer>
-<script src="assets/js/highlight.js?v=1" defer></script>
-<script src="assets/js/search.js?v=1" defer></script>
-<script src="assets/js/pipeline.js?v=1" defer></script>
+<script src="assets/js/highlight.js?v=2" defer></script>
+<script src="assets/js/search.js?v=2" defer></script>
+<script src="assets/js/pipeline.js?v=2" defer></script>
 </body>
 </html>
