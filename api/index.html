@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REST API — nicych</title>
+    <meta name="description" content="Контроллер отдаёт JSON: запуск pipeline, статусы, артефакты.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="../getting-started/">Начало работы</a><a href="../concepts/">Концепции</a><a
+            href="../config/">Конфигурация</a><a href="../guides/">Руководства</a><a href="index.html">REST API</a><a
+            href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">REST API</p>
+        <ul class="sb">
+            <li><a class="active" href="index.html">REST API</a></li>
+            <li><a href="triggers.html">Триггеры и вебхуки</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="../getting-started/">Начало работы</a></li>
+            <li><a href="../concepts/">Концепции</a></li>
+            <li><a href="../config/">Конфигурация</a></li>
+            <li><a href="../guides/">Руководства</a></li>
+            <li><a href="index.html">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">REST API</a> <span
+                class="sep">/</span> <span>REST API</span></div>
+        <h1>REST API</h1>
+        <p class="lead">Контроллер отдаёт JSON: запуск pipeline, статусы, артефакты.</p>
+        <div class="tw">
+            <table>
+                <thead>
+                <tr>
+                    <th>Метод</th>
+                    <th>Путь</th>
+                    <th>Назначение</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/v1/pipelines</td>
+                    <td>запустить прогон</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/v1/pipelines/{id}</td>
+                    <td>статус прогона</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/v1/pipelines/{id}/jobs</td>
+                    <td>список job'ов</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/v1/status</td>
+                    <td>здоровье контроллера</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <figure class="code"><pre><code class="language-bash">curl -s -X POST https://ci.example.org/api/v1/pipelines \
+  -H "Authorization: Bearer $NCY_TOKEN" \
+  -d '{"ref":"main","project":"qa-erp"}'</code></pre>
+        </figure>
+        <p>Пример ответа: <a href="../api/pipelines.json">pipelines.json</a>, <a
+                href="../api/status.json">status.json</a>.</p>
+        <figure class="code"><pre><code class="language-json">{
+  "id": 4821,
+  "status": "running",
+  "ref": "main",
+  "stages": ["lint", "contract", "e2e", "report"],
+  "started_at": "2026-11-28T10:12:04Z"
+}</code></pre>
+        </figure>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>

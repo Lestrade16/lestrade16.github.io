@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Переменные и секреты — nicych</title>
+    <meta name="description" content="Приоритеты, маскирование и правила хранения токенов.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="../getting-started/">Начало работы</a><a href="../concepts/">Концепции</a><a
+            href="index.html">Конфигурация</a><a href="../guides/">Руководства</a><a href="../api/">REST API</a><a
+            href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Конфигурация</p>
+        <ul class="sb">
+            <li><a href="index.html">Конфигурация</a></li>
+            <li><a href="syntax.html">Синтаксис nicych.yml</a></li>
+            <li><a class="active" href="variables.html">Переменные и секреты</a></li>
+            <li><a href="templates.html">Шаблоны и include</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="../getting-started/">Начало работы</a></li>
+            <li><a href="../concepts/">Концепции</a></li>
+            <li><a href="index.html">Конфигурация</a></li>
+            <li><a href="../guides/">Руководства</a></li>
+            <li><a href="../api/">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">Конфигурация</a>
+            <span class="sep">/</span> <span>Переменные и секреты</span></div>
+        <h1>Переменные и секреты</h1>
+        <p class="lead">Приоритеты, маскирование и правила хранения токенов.</p>
+        <div class="tw">
+            <table>
+                <thead>
+                <tr>
+                    <th>Уровень</th>
+                    <th>Приоритет</th>
+                    <th>Пример</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Запуск вручную</td>
+                    <td>высший</td>
+                    <td>NCY_LOG_LEVEL=DEBUG</td>
+                </tr>
+                <tr>
+                    <td>Секреты проекта</td>
+                    <td>высокий</td>
+                    <td>REGISTRY_TOKEN</td>
+                </tr>
+                <tr>
+                    <td>variables в job</td>
+                    <td>средний</td>
+                    <td>API_BASE</td>
+                </tr>
+                <tr>
+                    <td>variables глобально</td>
+                    <td>низший</td>
+                    <td>PYTEST_ADDOPTS</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <figure class="code"><pre><code class="language-yaml">deploy:
+  stage: deploy
+  variables:
+    TARGET: staging
+  script:
+    - ncy deploy --target $TARGET --token $REGISTRY_TOKEN
+  environment:
+    name: staging</code></pre>
+        </figure>
+        <div class="note note-warn">Секреты маскируются в логах и не попадают в артефакты. Значения вида <code>password123</code>
+            в репозитории — сразу ошибка ревью.
+        </div>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>

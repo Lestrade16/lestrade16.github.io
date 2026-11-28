@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Синтаксис nicych.yml — nicych</title>
+    <meta name="description" content="Полный список полей верхнего уровня и job'а.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="../getting-started/">Начало работы</a><a href="../concepts/">Концепции</a><a
+            href="index.html">Конфигурация</a><a href="../guides/">Руководства</a><a href="../api/">REST API</a><a
+            href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Конфигурация</p>
+        <ul class="sb">
+            <li><a href="index.html">Конфигурация</a></li>
+            <li><a class="active" href="syntax.html">Синтаксис nicych.yml</a></li>
+            <li><a href="variables.html">Переменные и секреты</a></li>
+            <li><a href="templates.html">Шаблоны и include</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="../getting-started/">Начало работы</a></li>
+            <li><a href="../concepts/">Концепции</a></li>
+            <li><a href="index.html">Конфигурация</a></li>
+            <li><a href="../guides/">Руководства</a></li>
+            <li><a href="../api/">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">Конфигурация</a>
+            <span class="sep">/</span> <span>Синтаксис nicych.yml</span></div>
+        <h1>Синтаксис nicych.yml</h1>
+        <p class="lead">Полный список полей верхнего уровня и job'а.</p>
+        <div class="tw">
+            <table>
+                <thead>
+                <tr>
+                    <th>Поле</th>
+                    <th>Тип</th>
+                    <th>Описание</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>stages</td>
+                    <td>list[str]</td>
+                    <td>порядок стадий</td>
+                </tr>
+                <tr>
+                    <td>default</td>
+                    <td>map</td>
+                    <td>значения по умолчанию для всех job'ов</td>
+                </tr>
+                <tr>
+                    <td>include</td>
+                    <td>list[map]</td>
+                    <td>подключение внешних шаблонов</td>
+                </tr>
+                <tr>
+                    <td>variables</td>
+                    <td>map[str,str]</td>
+                    <td>переменные окружения</td>
+                </tr>
+                <tr>
+                    <td>workflow</td>
+                    <td>map</td>
+                    <td>правила запуска всего pipeline</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <h2 id="job">Поля job'а</h2>
+        <div class="tw">
+            <table>
+                <thead>
+                <tr>
+                    <th>Поле</th>
+                    <th>Обязательное</th>
+                    <th>По умолчанию</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>script</td>
+                    <td>да</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>stage</td>
+                    <td>нет</td>
+                    <td>test</td>
+                </tr>
+                <tr>
+                    <td>image</td>
+                    <td>нет</td>
+                    <td>из default</td>
+                </tr>
+                <tr>
+                    <td>rules</td>
+                    <td>нет</td>
+                    <td>always</td>
+                </tr>
+                <tr>
+                    <td>timeout</td>
+                    <td>нет</td>
+                    <td>60m</td>
+                </tr>
+                <tr>
+                    <td>retry</td>
+                    <td>нет</td>
+                    <td>0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <figure class="code"><pre><code class="language-yaml">e2e-firefox:
+  stage: e2e
+  script: [pytest tests/e2e --browser firefox]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  timeout: 30m
+  retry: 1</code></pre>
+        </figure>
+        <div class="note note-info">Схема конфига описана Pydantic-моделью, поэтому ncy validate показывает точное поле
+            и причину ошибки.
+        </div>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>

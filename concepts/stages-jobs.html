@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Стадии и job'ы — nicych</title>
+    <meta name="description"
+          content="Интерактивный визуализатор: кликай по job'ам, чтобы увидеть команды и длительность.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="../getting-started/">Начало работы</a><a href="index.html">Концепции</a><a
+            href="../config/">Конфигурация</a><a href="../guides/">Руководства</a><a href="../api/">REST API</a><a
+            href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Концепции</p>
+        <ul class="sb">
+            <li><a href="index.html">Концепции</a></li>
+            <li><a class="active" href="stages-jobs.html">Стадии и job'ы</a></li>
+            <li><a href="runners.html">Раннеры</a></li>
+            <li><a href="artifacts-cache.html">Артефакты и кэш</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="../getting-started/">Начало работы</a></li>
+            <li><a href="index.html">Концепции</a></li>
+            <li><a href="../config/">Конфигурация</a></li>
+            <li><a href="../guides/">Руководства</a></li>
+            <li><a href="../api/">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">Концепции</a>
+            <span class="sep">/</span> <span>Стадии и job'ы</span></div>
+        <h1>Стадии и job'ы</h1>
+        <p class="lead">Интерактивный визуализатор: кликай по job'ам, чтобы увидеть команды и длительность.</p>
+        <div id="pipeline" class="viz" data-src="../assets/data/pipeline.json"></div>
+        <h2 id="">Правила выполнения</h2>
+        <ul>
+            <li>Стадии идут строго по порядку, job'ы внутри стадии — параллельно</li>
+            <li>Падение job'а останавливает следующую стадию, если не задан allow_failure</li>
+            <li>needs позволяет собрать DAG и не ждать всю стадию</li>
+        </ul>
+        <figure class="code"><pre><code class="language-yaml">contract-tests:
+  stage: contract
+  needs: [ruff]
+  script: [pytest tests/contract -q]
+  allow_failure: false</code></pre>
+        </figure>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>

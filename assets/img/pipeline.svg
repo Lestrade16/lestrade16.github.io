@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190" width="960" height="190">
+    <rect width="960" height="190" rx="14" fill="#0f172a"/>
+    <rect x="30" y="55" width="150" height="80" rx="12" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="105" y="90" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="17" text-anchor="middle">lint
+    </text>
+    <text x="105" y="115" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="13" text-anchor="middle">ruff
+    </text>
+    <path d="M180 95 L216 95" stroke="#38bdf8" stroke-width="3" marker-end="url(#a)"/>
+    <rect x="216" y="55" width="150" height="80" rx="12" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="291" y="90" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="17" text-anchor="middle">contract
+    </text>
+    <text x="291" y="115" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="13" text-anchor="middle">
+        pydantic
+    </text>
+    <path d="M366 95 L402 95" stroke="#38bdf8" stroke-width="3" marker-end="url(#a)"/>
+    <rect x="402" y="55" width="150" height="80" rx="12" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="477" y="90" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="17" text-anchor="middle">e2e</text>
+    <text x="477" y="115" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="13" text-anchor="middle">
+        playwright
+    </text>
+    <path d="M552 95 L588 95" stroke="#38bdf8" stroke-width="3" marker-end="url(#a)"/>
+    <rect x="588" y="55" width="150" height="80" rx="12" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="663" y="90" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="17" text-anchor="middle">report
+    </text>
+    <text x="663" y="115" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="13" text-anchor="middle">allure
+    </text>
+    <path d="M738 95 L774 95" stroke="#38bdf8" stroke-width="3" marker-end="url(#a)"/>
+    <rect x="774" y="55" width="150" height="80" rx="12" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="849" y="90" fill="#e2e8f0" font-family="Segoe UI,sans-serif" font-size="17" text-anchor="middle">deploy
+    </text>
+    <text x="849" y="115" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="13" text-anchor="middle">staging
+    </text>
+    <defs>
+        <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0 0 L6 3 L0 6 z" fill="#38bdf8"/>
+        </marker>
+    </defs>
+    <text x="30" y="35" fill="#94a3b8" font-family="Segoe UI,sans-serif" font-size="14">nicych · qa-pipeline</text>
+</svg>

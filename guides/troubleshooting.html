@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Диагностика падений — nicych</title>
+    <meta name="description" content="Что смотреть, когда job красный, а локально всё зелёное.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="../getting-started/">Начало работы</a><a href="../concepts/">Концепции</a><a
+            href="../config/">Конфигурация</a><a href="index.html">Руководства</a><a href="../api/">REST API</a><a
+            href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Руководства</p>
+        <ul class="sb">
+            <li><a href="index.html">Руководства</a></li>
+            <li><a href="pytest-playwright.html">Pytest + Playwright</a></li>
+            <li><a href="allure-report.html">Отчёт Allure</a></li>
+            <li><a href="docker-build.html">Сборка и стенд</a></li>
+            <li><a class="active" href="troubleshooting.html">Диагностика падений</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="../getting-started/">Начало работы</a></li>
+            <li><a href="../concepts/">Концепции</a></li>
+            <li><a href="../config/">Конфигурация</a></li>
+            <li><a href="index.html">Руководства</a></li>
+            <li><a href="../api/">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">Руководства</a>
+            <span class="sep">/</span> <span>Диагностика падений</span></div>
+        <h1>Диагностика падений</h1>
+        <p class="lead">Что смотреть, когда job красный, а локально всё зелёное.</p>
+        <div class="tw">
+            <table>
+                <thead>
+                <tr>
+                    <th>Симптом</th>
+                    <th>Вероятная причина</th>
+                    <th>Что делать</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Тест падает только в CI</td>
+                    <td>нет изоляции данных</td>
+                    <td>генерация и очистка тестовых данных через API</td>
+                </tr>
+                <tr>
+                    <td>Timeout на навигации</td>
+                    <td>стенд не прогрет</td>
+                    <td>явное ожидание готовности, а не sleep</td>
+                </tr>
+                <tr>
+                    <td>Разные результаты на повторах</td>
+                    <td>flaky-локаторы</td>
+                    <td>get_by_role / get_by_test_id вместо CSS</td>
+                </tr>
+                <tr>
+                    <td>Нет артефактов после падения</td>
+                    <td>artifacts.when=on_success</td>
+                    <td>поставить when: always</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <figure class="code"><pre><code class="language-bash">ncy logs job:e2e --tail 200
+ncy run --local --stage e2e --keep-container</code></pre>
+        </figure>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>

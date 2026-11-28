@@ -1,0 +1,22 @@
+e2e:
+  stage: e2e
+  image: nicych/python-playwright:3.12
+  parallel:
+    matrix:
+      - BROWSER: [ chromium, firefox, webkit ]
+  services:
+    - name: wiremock/wiremock:3.5.4
+      alias: mocks
+  variables:
+    BASE_URL: http://app:8000
+    API_BASE: http://mocks:8080
+  script:
+    - playwright install --with-deps $BROWSER
+    - pytest tests/e2e --browser $BROWSER
+      --tracing retain-on-failure
+      --video retain-on-failure
+      --alluredir=allure-results
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [ allure-results, test-results ]

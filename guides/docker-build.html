@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Сборка и стенд — nicych</title>
+    <meta name="description" content="Собираем образ тестового окружения и поднимаем зависимости через docker-compose.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="../getting-started/">Начало работы</a><a href="../concepts/">Концепции</a><a
+            href="../config/">Конфигурация</a><a href="index.html">Руководства</a><a href="../api/">REST API</a><a
+            href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Руководства</p>
+        <ul class="sb">
+            <li><a href="index.html">Руководства</a></li>
+            <li><a href="pytest-playwright.html">Pytest + Playwright</a></li>
+            <li><a href="allure-report.html">Отчёт Allure</a></li>
+            <li><a class="active" href="docker-build.html">Сборка и стенд</a></li>
+            <li><a href="troubleshooting.html">Диагностика падений</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="../getting-started/">Начало работы</a></li>
+            <li><a href="../concepts/">Концепции</a></li>
+            <li><a href="../config/">Конфигурация</a></li>
+            <li><a href="index.html">Руководства</a></li>
+            <li><a href="../api/">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">Руководства</a>
+            <span class="sep">/</span> <span>Сборка и стенд</span></div>
+        <h1>Сборка и стенд</h1>
+        <p class="lead">Собираем образ тестового окружения и поднимаем зависимости через docker-compose.</p>
+        <figure class="code">
+            <figcaption>Dockerfile тестового окружения</figcaption>
+            <pre><code class="language-docker">FROM mcr.microsoft.com/playwright/python:v1.44.0-jammy
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["pytest", "-q"]</code></pre>
+        </figure>
+        <figure class="code">
+            <figcaption>docker-compose.yml</figcaption>
+            <pre><code class="language-yaml">services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: test
+  mocks:
+    image: wiremock/wiremock:3.5.4
+    ports: ["8080:8080"]</code></pre>
+        </figure>
+        <p><a class="dl" href="../assets/yaml/docker.yml" download>Скачать docker.yml</a></p>
+        <div class="note note-info">Стенд поднимается и гасится внутри job'а. Постоянно живущее окружение — источник
+            плавающих падений.
+        </div>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>

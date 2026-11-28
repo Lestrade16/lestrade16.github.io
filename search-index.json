@@ -1,0 +1,112 @@
+[
+  {
+    "url": "index.html",
+    "title": "Документация nicych",
+    "text": "nicych — вымышленный движок непрерывной интеграции для Python-проектов: один YAML-файл, изолированные job'ы в контейнерах и предсказуемые артефакты.    nicych · pipeline as code · version 1.0.0    Разделы документации   Каждый раздел — отдельный подкаталог со своим  index.html . Стили и скрипты подключаются относительными путями, поэтому сайт одинаково работает и в корне домена, и в подкаталоге.       Раздел  О чём       Начало работы   Установка CLI, первый pipeline, базовые команды     Концепции   Stages, jobs, runners, артефакты и кэш     Конфигурация   Синтаксис nicych.yml, переменные, шаб"
+  },
+  {
+    "url": "faq.html",
+    "title": "FAQ",
+    "text": "Короткие ответы на вопросы, которые задают чаще всего.  Чем nicych отличается от GitLab CI?   Модель та же — stages, jobs, rules, artifacts. Отличия: локальный запуск без сервера ( ncy run --local ), кэш с ключом по содержимому файлов и встроенный отчёт Allure.   Можно ли гонять Playwright в браузерах?   Да, образ  nicych/python-playwright:3.12  уже содержит Chromium, Firefox и WebKit. Подробности — в  руководстве .   Где хранятся артефакты?   В объектном хранилище контроллера, по умолчанию 30 дней. Кэш и артефакты — разные сущности, см.  раздел .   Почему HTML этого сайта отдаётся с cf-cache-"
+  },
+  {
+    "url": "getting-started/index.html",
+    "title": "Начало работы",
+    "text": "От пустого репозитория до первого pipeline за десять минут.    Установка  — CLI, runner, требования   Первый pipeline  — nicych.yml по шагам    Минимальный сценарий     ncy init --template python-pytest   # создаст nicych.yml\nncy validate                        # проверка схемы конфига\nncy run --local --stage lint        # локальный прогон одной стадии     Конфиг проверяется Pydantic-моделью: ошибка в поле ловится до запуска job'ов, а не в середине прогона. "
+  },
+  {
+    "url": "getting-started/install.html",
+    "title": "Установка",
+    "text": "CLI ставится в виртуальное окружение, runner — отдельным сервисом или в Docker.  Требования       Компонент  Версия  Зачем      Python  3.11+  CLI и раннер    Docker  24+  изоляция job'ов    Git  2.40+  checkout и кэш-ключи       Windows / PowerShell     py -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npip install nicych\nncy --version     Linux / macOS     python3 -m venv .venv &amp;&amp; source .venv/bin/activate\npip install nicych\nncy runner register --url https://ci.example.org --token $NCY_TOKEN     Токен раннера не хранится в репозитории: только переменная окружения или секрет в хранилище. "
+  },
+  {
+    "url": "getting-started/first-pipeline.html",
+    "title": "Первый pipeline",
+    "text": "Разбираем минимальный nicych.yml на примере тестов Pytest.   nicych.yml   stages: [lint, test, report]\n\ndefault:\n  image: nicych/python:3.12\n  before_script:\n    - pip install -r requirements.txt\n\nruff:\n  stage: lint\n  script: [ruff check .]\n\npytest:\n  stage: test\n  script:\n    - pytest -q --junitxml=junit.xml\n  artifacts:\n    paths: [junit.xml]\n    when: always\n\nallure:\n  stage: report\n  script: [allure generate allure-results -o allure-report]\n  artifacts:\n    paths: [allure-report]      Скачать pytest.yml    Что происходит при запуске    Контроллер валидирует конфиг и строит DAG стадий  Каж"
+  },
+  {
+    "url": "concepts/index.html",
+    "title": "Концепции",
+    "text": "Четыре сущности, на которых держится вся модель nicych.      Сущность  Смысл      Stage  группа job'ов, выполняемых параллельно    Job  минимальная единица работы: образ + скрипт    Runner  агент, который реально запускает контейнер    Artifact  файлы, переживающие job и передаваемые дальше         Контроллер, раннеры и хранилище артефактов      Стадии и job'ы    Раннеры    Артефакты и кэш   "
+  },
+  {
+    "url": "concepts/stages-jobs.html",
+    "title": "Стадии и job'ы",
+    "text": "Интерактивный визуализатор: кликай по job'ам, чтобы увидеть команды и длительность.     Правила выполнения    Стадии идут строго по порядку, job'ы внутри стадии — параллельно  Падение job'а останавливает следующую стадию, если не задан allow_failure  needs позволяет собрать DAG и не ждать всю стадию      contract-tests:\n  stage: contract\n  needs: [ruff]\n  script: [pytest tests/contract -q]\n  allow_failure: false   "
+  },
+  {
+    "url": "concepts/runners.html",
+    "title": "Раннеры",
+    "text": "Раннер — это агент с executor'ом. От executor'а зависит изоляция и скорость.      Executor  Изоляция  Когда использовать      docker  контейнер на job  по умолчанию, воспроизводимо    shell  нет  только доверенные локальные прогоны    docker+service  контейнер + sidecar  БД, WireMock, Selenium Grid        Заглушки внешних сервисов поднимаются рядом с job'ом   e2e:\n  stage: e2e\n  image: nicych/python-playwright:3.12\n  services:\n    - name: wiremock/wiremock:3.5.4\n      alias: mocks\n  variables:\n    API_BASE: http://mocks:8080\n  script:\n    - pytest tests/e2e --browser chromium     Тестовый стен"
+  },
+  {
+    "url": "concepts/artifacts-cache.html",
+    "title": "Артефакты и кэш",
+    "text": "Кэш ускоряет подготовку, артефакты передают результат. Путать их — классическая ошибка.      Признак  Кэш  Артефакты      Назначение  ускорить следующий прогон  передать результат    Гарантия наличия  нет  да    Типичное содержимое  .venv, pip-cache, .pytest_cache  allure-results, junit.xml, отчёты    Ключ  по содержимому файлов  имя job'а и номер прогона         Кэш живёт между прогонами, артефакты — внутри прогона      pytest:\n  cache:\n    key:\n      files: [requirements.txt]\n    paths: [.cache/pip, .venv]\n  artifacts:\n    when: always\n    expire_in: 30 days\n    paths: [allure-results, junit"
+  },
+  {
+    "url": "config/index.html",
+    "title": "Конфигурация",
+    "text": "nicych.yml — единственный источник правды о pipeline.    Синтаксис  — полная схема файла   Переменные и секреты    Шаблоны и include       include:\n  - local: templates/python.yml\nstages: [lint, contract, e2e, report]\nvariables:\n  PYTEST_ADDOPTS: \"-q --strict-markers\"   "
+  },
+  {
+    "url": "config/syntax.html",
+    "title": "Синтаксис nicych.yml",
+    "text": "Полный список полей верхнего уровня и job'а.      Поле  Тип  Описание      stages  list[str]  порядок стадий    default  map  значения по умолчанию для всех job'ов    include  list[map]  подключение внешних шаблонов    variables  map[str,str]  переменные окружения    workflow  map  правила запуска всего pipeline       Поля job'а       Поле  Обязательное  По умолчанию      script  да  —    stage  нет  test    image  нет  из default    rules  нет  always    timeout  нет  60m    retry  нет  0         e2e-firefox:\n  stage: e2e\n  script: [pytest tests/e2e --browser firefox]\n  rules:\n    - if: '$CI_"
+  },
+  {
+    "url": "config/variables.html",
+    "title": "Переменные и секреты",
+    "text": "Приоритеты, маскирование и правила хранения токенов.      Уровень  Приоритет  Пример      Запуск вручную  высший  NCY_LOG_LEVEL=DEBUG    Секреты проекта  высокий  REGISTRY_TOKEN    variables в job  средний  API_BASE    variables глобально  низший  PYTEST_ADDOPTS         deploy:\n  stage: deploy\n  variables:\n    TARGET: staging\n  script:\n    - ncy deploy --target $TARGET --token $REGISTRY_TOKEN\n  environment:\n    name: staging     Секреты маскируются в логах и не попадают в артефакты. Значения вида  password123  в репозитории — сразу ошибка ревью. "
+  },
+  {
+    "url": "config/templates.html",
+    "title": "Шаблоны и include",
+    "text": "Один шаблон — много проектов. Переопределяется через extends.    # templates/python.yml\n.pytest-job:\n  image: nicych/python:3.12\n  before_script:\n    - pip install -r requirements.txt\n  artifacts:\n    when: always\n    paths: [junit.xml, allure-results]       # nicych.yml\ninclude:\n  - local: templates/python.yml\n\nunit:\n  extends: .pytest-job\n  stage: test\n  script: [pytest tests/unit]\n\ncontract:\n  extends: .pytest-job\n  stage: contract\n  script: [pytest tests/contract]      Скачать шаблон с Allure  "
+  },
+  {
+    "url": "guides/index.html",
+    "title": "Руководства",
+    "text": "Прикладные сценарии: тесты, отчёты, контейнеры, разбор падений.    Pytest + Playwright    Отчёт Allure    Сборка и docker-compose стенд    Диагностика падений     Все примеры проверялись на связке Python 3.12 + Pytest 8 + Playwright 1.4x. "
+  },
+  {
+    "url": "guides/pytest-playwright.html",
+    "title": "Pytest + Playwright",
+    "text": "UI-тесты в контейнере: браузеры, трейсы, видео и параллельный запуск.   e2e.yml   e2e:\n  stage: e2e\n  image: nicych/python-playwright:3.12\n  parallel: 3\n  script:\n    - playwright install --with-deps chromium\n    - pytest tests/e2e -n 3 --browser chromium\n        --tracing retain-on-failure\n        --video retain-on-failure\n        --alluredir=allure-results\n  artifacts:\n    when: always\n    paths: [allure-results, test-results]      Скачать playwright.yml    Фикстуры     import pytest\nfrom playwright.sync_api import Page, expect\n\n@pytest.fixture(scope=\"session\")\ndef base_url() -&gt; str:\n    "
+  },
+  {
+    "url": "guides/allure-report.html",
+    "title": "Отчёт Allure",
+    "text": "Собираем результаты со всех job'ов и публикуем один отчёт.    allure-report:\n  stage: report\n  needs: [unit, contract, e2e]\n  script:\n    - allure generate allure-results --clean -o allure-report\n  artifacts:\n    paths: [allure-report]\n    expire_in: 30 days\n  environment:\n    name: reports/$CI_COMMIT_REF_SLUG     Что попадает в отчёт    шаги и вложения Pytest через allure-pytest  скриншоты и трейсы Playwright при падении  история прогонов: тренд по flaky-тестам  ссылка на прогон и коммит      allure generate allure-results --clean -o allure-report\nallure open allure-report   "
+  },
+  {
+    "url": "guides/docker-build.html",
+    "title": "Сборка и стенд",
+    "text": "Собираем образ тестового окружения и поднимаем зависимости через docker-compose.   Dockerfile тестового окружения   FROM mcr.microsoft.com/playwright/python:v1.44.0-jammy\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"pytest\", \"-q\"]      docker-compose.yml   services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: test\n  mocks:\n    image: wiremock/wiremock:3.5.4\n    ports: [\"8080:8080\"]      Скачать docker.yml    Стенд поднимается и гасится внутри job'а. Постоянно живущее окружение — источник плавающих падений. "
+  },
+  {
+    "url": "guides/troubleshooting.html",
+    "title": "Диагностика падений",
+    "text": "Что смотреть, когда job красный, а локально всё зелёное.      Симптом  Вероятная причина  Что делать      Тест падает только в CI  нет изоляции данных  генерация и очистка тестовых данных через API    Timeout на навигации  стенд не прогрет  явное ожидание готовности, а не sleep    Разные результаты на повторах  flaky-локаторы  get_by_role / get_by_test_id вместо CSS    Нет артефактов после падения  artifacts.when=on_success  поставить when: always         ncy logs job:e2e --tail 200\nncy run --local --stage e2e --keep-container   "
+  },
+  {
+    "url": "api/index.html",
+    "title": "REST API",
+    "text": "Контроллер отдаёт JSON: запуск pipeline, статусы, артефакты.      Метод  Путь  Назначение      POST  /api/v1/pipelines  запустить прогон    GET  /api/v1/pipelines/{id}  статус прогона    GET  /api/v1/pipelines/{id}/jobs  список job'ов    GET  /api/v1/status  здоровье контроллера         curl -s -X POST https://ci.example.org/api/v1/pipelines \\\n  -H \"Authorization: Bearer $NCY_TOKEN\" \\\n  -d '{\"ref\":\"main\",\"project\":\"qa-erp\"}'     Пример ответа:  pipelines.json ,  status.json .     {\n  \"id\": 4821,\n  \"status\": \"running\",\n  \"ref\": \"main\",\n  \"stages\": [\"lint\", \"contract\", \"e2e\", \"report\"],\n  \"start"
+  },
+  {
+    "url": "api/triggers.html",
+    "title": "Триггеры и вебхуки",
+    "text": "Как запускать прогоны извне и слать уведомления о падениях.    workflow:\n  rules:\n    - if: '$CI_PIPELINE_SOURCE == \"merge_request_event\"'\n    - if: '$CI_COMMIT_BRANCH == \"main\"'\n    - if: '$CI_PIPELINE_SOURCE == \"schedule\"'\n\nnotify:\n  stage: report\n  when: on_failure\n  script:\n    - ncy notify --channel qa-alerts --template failed-job      Тело вебхука в корпоративный мессенджер   {\n  \"event\": \"pipeline.failed\",\n  \"pipeline_id\": 4821,\n  \"project\": \"qa-erp\",\n  \"failed_jobs\": [\"e2e-firefox\"],\n  \"url\": \"https://ci.example.org/p/4821\"\n}       ← Назад к обзору API   "
+  },
+  {
+    "url": "examples/index.html",
+    "title": "Примеры",
+    "text": "Готовые конфигурации, которые можно забрать в свой проект.      Файл  Что делает       pytest.yml   unit + contract тесты, junit и allure     playwright.yml   e2e в трёх браузерах, трейсы при падении     allure.yml   сборка единого отчёта     docker.yml   сборка образа и compose-стенд         Миграция с GitLab CI   "
+  },
+  {
+    "url": "examples/gitlab-migration.html",
+    "title": "Миграция с GitLab CI",
+    "text": "Пошаговый перенос .gitlab-ci.yml в nicych.yml без переписывания тестов.      GitLab CI  nicych  Комментарий      image  image  без изменений    services  services  алиасы совпадают    artifacts:paths  artifacts:paths  добавлен expire_in по умолчанию    cache:key:files  cache:key:files  совместимо    rules:if  rules:if  выражения совместимы    pages  environment: reports  публикация отчёта         ncy migrate --from gitlab .gitlab-ci.yml -o nicych.yml\nncy validate\nncy run --local --dry-run     Миграция механическая: сами тесты, фикстуры и CI-скрипты остаются прежними. Меняется только описание о"
+  }
+]

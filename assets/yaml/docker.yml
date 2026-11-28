@@ -1,0 +1,20 @@
+build-test-image:
+  stage: build
+  image: docker:24
+  services: [ docker:24-dind ]
+  script:
+    - docker build -t $REGISTRY/qa-tests:$CI_COMMIT_SHORT_SHA .
+    - docker push $REGISTRY/qa-tests:$CI_COMMIT_SHORT_SHA
+
+integration:
+  stage: test
+  image: $REGISTRY/qa-tests:$CI_COMMIT_SHORT_SHA
+  services:
+    - name: postgres:16
+      alias: db
+    - name: wiremock/wiremock:3.5.4
+      alias: mocks
+  variables:
+    DATABASE_URL: postgresql://test:test@db:5432/test
+  script:
+    - pytest tests/integration -q

@@ -1,0 +1,31 @@
+{
+  "id": 4821,
+  "status": "running",
+  "ref": "main",
+  "project": "qa-erp",
+  "stages": [
+    "lint",
+    "contract",
+    "e2e",
+    "report",
+    "deploy"
+  ],
+  "started_at": "2026-11-28T10:12:04Z",
+  "jobs": [
+    {
+      "id": 1,
+      "name": "ruff",
+      "status": "success"
+    },
+    {
+      "id": 2,
+      "name": "unit",
+      "status": "success"
+    },
+    {
+      "id": 3,
+      "name": "e2e-firefox",
+      "status": "running"
+    }
+  ]
+}

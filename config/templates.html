@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Шаблоны и include — nicych</title>
+    <meta name="description" content="Один шаблон — много проектов. Переопределяется через extends.">
+    <link rel="stylesheet" href="../style.css?v=1">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-root="../">
+<header class="top">
+    <a class="logo" href="../">n<span>icych</span></a>
+    <nav class="main"><a href="../">Главная</a><a href="../getting-started/">Начало работы</a><a href="../concepts/">Концепции</a><a
+            href="index.html">Конфигурация</a><a href="../guides/">Руководства</a><a href="../api/">REST API</a><a
+            href="../examples/">Примеры</a><a href="../faq.html">FAQ</a></nav>
+    <div class="search"><input id="q" type="search" placeholder="Поиск по документации…" autocomplete="off">
+        <div id="hits"></div>
+    </div>
+</header>
+<div class="layout">
+    <aside class="side"><p class="sb-title">Конфигурация</p>
+        <ul class="sb">
+            <li><a href="index.html">Конфигурация</a></li>
+            <li><a href="syntax.html">Синтаксис nicych.yml</a></li>
+            <li><a href="variables.html">Переменные и секреты</a></li>
+            <li><a class="active" href="templates.html">Шаблоны и include</a></li>
+        </ul>
+        <p class="sb-title">Все разделы</p>
+        <ul class="sb">
+            <li><a href="../getting-started/">Начало работы</a></li>
+            <li><a href="../concepts/">Концепции</a></li>
+            <li><a href="index.html">Конфигурация</a></li>
+            <li><a href="../guides/">Руководства</a></li>
+            <li><a href="../api/">REST API</a></li>
+            <li><a href="../examples/">Примеры</a></li>
+        </ul>
+    </aside>
+    <main>
+        <div class="crumbs"><a href="../">Главная</a> <span class="sep">/</span> <a href="index.html">Конфигурация</a>
+            <span class="sep">/</span> <span>Шаблоны и include</span></div>
+        <h1>Шаблоны и include</h1>
+        <p class="lead">Один шаблон — много проектов. Переопределяется через extends.</p>
+        <figure class="code"><pre><code class="language-yaml"># templates/python.yml
+.pytest-job:
+  image: nicych/python:3.12
+  before_script:
+    - pip install -r requirements.txt
+  artifacts:
+    when: always
+    paths: [junit.xml, allure-results]</code></pre>
+        </figure>
+        <figure class="code"><pre><code class="language-yaml"># nicych.yml
+include:
+  - local: templates/python.yml
+
+unit:
+  extends: .pytest-job
+  stage: test
+  script: [pytest tests/unit]
+
+contract:
+  extends: .pytest-job
+  stage: contract
+  script: [pytest tests/contract]</code></pre>
+        </figure>
+        <p><a class="dl" href="../assets/yaml/allure.yml" download>Скачать шаблон с Allure</a></p>
+        <p class="back"><a href="../">← Вернуться на главную</a></p>
+    </main>
+</div>
+<footer class="foot">
+    <span>nicych 1.0.0 · Игорь, КубГУ, ИСИТ</span>
+    <span>Origin: kultyapka3.github.io · CDN: Cloudflare</span>
+</footer>
+<script src="../assets/js/highlight.js?v=1" defer></script>
+<script src="../assets/js/search.js?v=1" defer></script>
+<script src="../assets/js/pipeline.js?v=1" defer></script>
+</body>
+</html>
