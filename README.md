@@ -49,3 +49,9 @@ core
 - Внешних CDN нет — весь трафик идёт через Cloudflare
 - Кастомная 404 с инлайн-стилями
 - `.nojekyll` отключает Jekyll на GitHub Pages
+
+---
+
+## Security Config
+
+Документация по конфигурации безопасности записана в [SECURITY_CONFIG.md](./SECURITY_CONFIG.md).
