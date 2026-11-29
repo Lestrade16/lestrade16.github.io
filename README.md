@@ -1,50 +1,51 @@
-# Лабораторные работы по CDN
+# Документация nicych
 
-Учебный проект по настройке доставки контента (CDN) и кэширования с использованием **GitHub Pages** в качестве 
-Origin-сервера и **Cloudflare** в роли проксирующей сети доставки контента.
-
-* **Основной домен (CDN):** [https://kultyapka3.dpdns.org/](https://kultyapka3.dpdns.org/)
-* **Origin-сервер:** [https://kultyapka3.github.io](https://kultyapka3.github.io)
-* **Автор:** Игорь (КубГУ, ИСИТ)
+Статический сайт с документацией вымышленного CI/CD-инструмента `nicych`.
+Собран для CDN (GitHub Pages как Origin, Cloudflare Free как CDN, домен
+`kultyapka3.dpdns.org` через DigitalPlat).
 
 ---
 
-## О тестовом сайте (nicych)
+## Сайт
 
-В качестве стенда для лабораторных работ используется статический сайт документации вымышленного CI-движка **nicych** 
-(`v1.0.0`). 
-
-**Ключевые особенности стенда:**
-* **Полная автономность:** все стили (CSS), скрипты (JS), шрифты и изображения (`/image.jpg`, 
-  `/assets/img/pipeline.svg`) размещены локально на Origin-сервере без подключения сторонних CDN. Это гарантирует, 
-  что весь трафик проходит строго через Cloudflare.
-* **Модульная структура:** разделы документации (*Начало работы*, *Концепции*, *Конфигурация*, *Руководства*, 
-  *REST API*, *Примеры*, *FAQ*) вынесены в отдельные подкаталоги со своими `index.html` и относительными путями.
+- Production: https://kultyapka3.dpdns.org/
+- Origin: https://kultyapka3.github.io/
 
 ---
 
-## Схема инфраструктуры и настройки
+## Структура
 
-1. **Регистрация и делегирование домена:**
-   * Домен `kultyapka3.dpdns.org` зарегистрирован через **DigitalPlat** и делегирован на NS-серверы Cloudflare (`://cloudflare.com`, `://cloudflare.com`).
-2. **Хостинг Origin (GitHub Pages):**
-   * Статические файлы раздаются из ветки `main` репозитория `kultyapka3.github.io`.
-   * Привязан кастомный домен (`CNAME`) с принудительным использованием HTTPS (**Enforce HTTPS**).
-3. **Настройка DNS и SSL/TLS в Cloudflare:**
-   * Настроены проксируемые (`Proxied`) `CNAME`-записи для корневого домена (`@`) и поддомена `www`, указывающие на `kultyapka3.github.io`.
-   * Включён режим шифрования **SSL/TLS: Full** и принудительное перенаправление **Always Use HTTPS**.
-
----
-
-## Команды для проверки работоспособности
-
-Проверка делегирования NS-записей:
-```powershell
-nslookup -type=ns kultyapka3.dpdns.org 1.1.1.1
+```
+core
+├── index.html             - главная
+├── faq.html               - FAQ
+├── 404.html               - кастомная 404
+├── style.css              - общий стиль
+├── image.jpg              - баннер главной
+├── search-index.json      - индекс клиентского поиска
+├── before.html            - архивная версия (ЛР 2.2)
+├── style-v1.css           - CSS архивной версии
+├── getting-started/       - установка, первый pipeline
+├── concepts/              - stages, jobs, runners, кэш
+├── config/                - синтаксис nicych.yml, переменные, шаблоны
+├── guides/                - pytest + playwright, allure, docker, траблшутинг
+├── api/                   - REST API контроллера
+├── examples/              - готовые конфигурации, миграция с GitLab CI
+└── assets/                - ассеты
+    ├── img/               - favicon.svg, pipeline/architecture/cache.svg
+    ├── js/                - highlight.js, search.js, pipeline.js
+    ├── yaml/              - pytest.yml, playwright.yml, allure.yml, docker.yml
+    └── data/pipeline.json - данные для визуализатора pipeline
 ```
 
-Проверка редиректа с Origin и заголовков кэширования CDN (`Server: cloudflare`, `CF-RAY`, `cf-cache-status`):
-```powershell
-curl.exe -I https://kultyapka3.github.io/
-curl.exe -I https://kultyapka3.dpdns.org/
-```
+---
+
+## Ключевые фичи сайта
+
+- 23 страницы, подкаталоги с `index.html` внутри каждого раздела
+- Все ссылки относительные (`../style.css?v=N`), сайт работает и в корне, и в подкаталоге
+- Версионирование статики через `?v=N` — для демонстрации инвалидации кэша в ЛР 2.2
+- Локальные JS: подсветка синтаксиса, клиентский поиск, интерактивный визуализатор pipeline
+- Внешних CDN нет — весь трафик идёт через Cloudflare
+- Кастомная 404 с инлайн-стилями
+- `.nojekyll` отключает Jekyll на GitHub Pages
