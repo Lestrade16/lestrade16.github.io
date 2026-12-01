@@ -10,8 +10,8 @@
 
 | Ресурс | Адрес | Origin | Проксирование |
 |---|---|---|---|
-| Статический сайт | https://kultyapka3.dpdns.org/ | GitHub Pages (kultyapka3.github.io) | CNAME `@`, Proxied |
-| Динамический API | https://api.kultyapka3.dpdns.org/ | Flask на Render | CNAME `api`, Proxied |
+| Статический сайт | https://lestrade16.dpdns.org/ | GitHub Pages (lestrade16.github.io) | CNAME `@`, Proxied |
+| Динамический API | https://api.lestrade16.github.io// | Flask на Render | CNAME `api`, Proxied |
 
 ---
 
