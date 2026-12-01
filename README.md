@@ -8,8 +8,8 @@
 
 ## Сайт
 
-- Production: https://kultyapka3.dpdns.org/
-- Origin: https://kultyapka3.github.io/
+- Production: https://lestrade16.dpdns.org/
+- Origin: https://lestrade16.github.io/
 
 ---
 
